@@ -10,7 +10,7 @@ The process of adding support is different based on which expansion the NPC show
 
 For an NPC that is present in BG2 or ToB, the only file that needs to be modified is ```familiars_npcs.tph```.  All you have to do is go up to the BG2 section and copy into the EET section the relevant lines that refer to that npc's existing BG2 support.
 
-Example using Edwin:
+Example ```familiars_npcs.tph``` using Edwin (BG2 and ToB sections only):
 ```
 // EET keeps BG2 references as is
 COPY ~msfm/content/bg2_familnpcs/rgfnedw.itm~ ~override~
@@ -52,7 +52,7 @@ EXTEND_BOTTOM ~edwi25.bcs~ ~msfm/bcs/bg2_famnpcs/rgfnedwy.baf~
 
 NPCs present in BG1 will have to have their files copied over from the relevant BG1 folders and into the new eet familiar folders, and those files will have to be edited to use the EET reference mapping as per the modder readme in the EET install directory. For text files, this is fairly straightforward, but for the ```itm``` and ```cre``` files you will have to edit them in near infinity and there are a fair number of changes needed.
 
-Example using Edwin:
+Example ```familiars_npcs.tph``` using Edwin (BG1 Sections only):
 ```
 // Need a modified item for EET BG1 (Ensure item file reference the conventions used below)
 COPY ~msfm/content/eet_familnpcs/rgfnedw2.itm~ ~override~
@@ -60,6 +60,20 @@ COPY ~msfm/content/eet_familnpcs/rgfnedw2.itm~ ~override~
   SAY NAME2 @736
   SAY UNIDENTIFIED_DESC @838
   SAY DESC @838
+
+// Need a modified creature for EET BG1 (Ensure creature files reference the conventions used below)
+COPY ~msfm/content/eet_familnpcs/rgfnedw2.cre~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+
+// Need to add modified dialog for EET BG1 refs
+COMPILE ~msfm/dialog/eet_famnpc~
+
+// BG1: rgfnedw2.baf
+COMPILE ~msfm/bcs/eet_famnpcs/rgfnedw2.baf~
+
+// EET uses a differently named "edwin_.bcs" file for EET BG1 Edwin that it has already copied to override
+EXTEND_BOTTOM ~edwin_.bcs~ ~msfm/bcs/eet_famnpcs/rgfnedww.baf~
 ```
 
 # SoD only
@@ -69,6 +83,31 @@ NPCs present in SoD only will have to have their files created from scratch.  Mo
 # BG1 and SoD NPCs
 
 It's easy enough to just copy over the BG1 files and update the references to the new SoD references.  SoD has a defined XP cap of 500,000 so it should be possible to just use the 500,000 xp version of the BG2 familiar's stats and skill scripting in the SoD files, although that is something I currently have not tried yet.
+
+Example ```familiars_npcs.tph``` using Edwin (SoD sections only):
+
+```
+// Need a modified item for EET SoD (Ensure item files reference the conventions used below) (keep stats same as bg1?)
+COPY ~msfm/content/eet_familnpcs/rgfnedw3.itm~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+  SAY UNIDENTIFIED_DESC @838
+  SAY DESC @838
+
+// Need a modified creature for EET SoD (Ensure creature files reference the conventions used below) (keep stats same as bg1?)
+COPY ~msfm/content/eet_familnpcs/rgfnedw3.cre~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+
+// Need to add modified dialog for EET BG1 and SoD refs
+COMPILE ~msfm/dialog/eet_famnpc~
+
+// SoD: rgfnedw3.baf
+COMPILE ~msfm/bcs/eet_famnpcs/rgfnedw3.baf~
+
+// EET uses a differently named "bdedwin.bcs" file for EET SoD Edwin that it has already copied to override
+EXTEND_BOTTOM ~bdedwin.bcs~ ~msfm/bcs/eet_famnpcs/rgfnedwz.baf~
+```
 
 # Other Multi-Expansion NPCs
 
