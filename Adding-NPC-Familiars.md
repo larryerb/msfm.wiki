@@ -75,6 +75,52 @@ COMPILE ~msfm/bcs/eet_famnpcs/rgfnedw2.baf~
 // EET uses a differently named "edwin_.bcs" file for EET BG1 Edwin that it has already copied to override
 EXTEND_BOTTOM ~edwin_.bcs~ ~msfm/bcs/eet_famnpcs/rgfnedww.baf~
 ```
+Example ```msfm/content/eet_familnpcs/rgfnedw2.itm``` using Edwin
+```
+TODO
+```
+Example ```msfm/content/eet_familnpcs/rgfnedw2.cre``` using Edwin
+```
+TODO
+```
+Example ```msfm/bcs/eet_famnpcs/rgfnedw2.baf``` using Edwin
+```
+This file is literally unchanged from "msfm/bcs/eet_famnpcs/rgfnedw.baf"
+Should test just copying the BG1 version directly, or if doing so would conflict with BG2 version
+```
+Example ```msfm/bcs/eet_famnpcs/rgfnedw2.baf``` using Edwin
+```
+This file is almost unchanged from "msfm/bcs/eet_famnpcs/rgfnedwx.baf", but with the references updated to point to rgfnedw2 instead
+If copying the BG1 file as is works, could just copy the source file for this as well
+```
+
+Example ```msfm/dialog/eet_famnpc/rgfnedw2.d``` using Edwin
+```
+BEGIN ~RGFNEDW2~
+	
+
+	IF ~!Name("Edwin",LastTalkedToBy)~ THEN
+	BEGIN RG00
+		SAY @706
+
+		IF ~~ THEN
+			DO ~MoveToObject("Edwin")~
+			EXIT
+	END
+
+
+	CHAIN
+	IF ~Name("Edwin",LastTalkedToBy)~ THEN RGFNEDW2 RG01
+	@707
+	DO ~~
+		== EDWINJ_
+		@708
+		== RGFNEDW2
+		@709
+	DO ~GivePartyAllEquipment() GiveItemCreate("RGFNEDW2",LastTalkedToBy,0,0,0) DestroySelf()~
+	EXIT
+```
+The important difference in this file is the updated EET reference of the joinable Edwin NPC for BG1: ```EDWINJ_```.
 
 # SoD only
 
