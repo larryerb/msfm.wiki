@@ -15,3 +15,11 @@
   - ```Items``` -> ```More Style for Mages 1.57``` -> ```[x] 22:Add Familiars for NPC Mages```
   - ```Enhanced Edition Trilogy End``` -> ```Baldur's Gate Enhanced Edition Trilogy (EET) - End``` -> ```EET end (last mod in install order)``` -> ```0:Standard installation```
 - Select ```Start-Installation```
+
+NPC Wizards ready for testing:
+- Edwin
+  - EET BG1 Content - Familiar can be summoned and controlled
+  - EET SoD Content - Familiar can be summoned and controlled
+  - EET SoA Content - Familiar can be summoned and controlled
+  - EET ToB Content - Familiar can be summoned and controlled
+  - Familiar appears to level up as designed when game is advanced into those new campaigns
