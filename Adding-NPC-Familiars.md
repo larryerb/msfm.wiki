@@ -1,6 +1,6 @@
 # Adding NPC Familiar support to MSFM in EET
 
-## msfm/lib/familiars_npcs.tph
+Most of the action takes place in the file here: ```msfm/lib/familiars_npcs.tph```
 
 Added ```ACTION_IF GAME_IS ~eet~ THEN BEGIN``` section to the bottom of the file. This file controls the how and what scripts and data that MSFM copies into the game, and this section is what is active if the game type is determined by the installer to be EET.
 
