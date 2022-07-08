@@ -120,7 +120,7 @@ BEGIN ~RGFNEDW2~
 	DO ~GivePartyAllEquipment() GiveItemCreate("RGFNEDW2",LastTalkedToBy,0,0,0) DestroySelf()~
 	EXIT
 ```
-The important difference in this file is the updated EET reference of the joinable Edwin NPC for BG1: ```EDWINJ_```.
+The important difference in this file is the updated EET reference of the joinable Edwin NPC for BG1 ```EDWINJ_```, and the references to ```RGFNEDW2``` if we end up needing to keep it.
 
 # SoD only
 
