@@ -154,6 +154,7 @@ COMPILE ~msfm/bcs/eet_famnpcs/rgfnedw3.baf~
 // EET uses a differently named "bdedwin.bcs" file for EET SoD Edwin that it has already copied to override
 EXTEND_BOTTOM ~bdedwin.bcs~ ~msfm/bcs/eet_famnpcs/rgfnedwz.baf~
 ```
+The files mentioned here are essentially the same as the files mentioned in the BG1 section above, but pointing to the SoD specific references.
 
 # Other Multi-Expansion NPCs
 
