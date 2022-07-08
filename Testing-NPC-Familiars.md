@@ -1,4 +1,3 @@
-# Prereqs:
 # Install source: Beamdog Client
 ## Game Version: 2.6.6
 
@@ -16,7 +15,7 @@
   - ```Enhanced Edition Trilogy End``` -> ```Baldur's Gate Enhanced Edition Trilogy (EET) - End``` -> ```EET end (last mod in install order)``` -> ```0:Standard installation```
 - Select ```Start-Installation```
 
-NPC Wizards ready for testing:
+## NPC Wizards ready for testing:
 - Edwin
   - EET BG1 Content - Familiar can be summoned and controlled
   - EET SoD Content - Familiar can be summoned and controlled
