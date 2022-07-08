@@ -6,13 +6,61 @@ Added ```ACTION_IF GAME_IS ~eet~ THEN BEGIN``` section to the bottom of the file
 
 The process of adding support is different based on which expansion the NPC shows up in.
 
-# BG2 or ToB only
+# BG2 or ToB
 
-For an NPC that is only present in BG2 or ToB only, all you would have to do is go up to the BG2 section and copy into the EET section the relevant lines that refer to that npc's existing BG2 support.
+For an NPC that is present in BG2 or ToB, the only file that needs to be modified is ```familiars_npcs.tph```.  All you have to do is go up to the BG2 section and copy into the EET section the relevant lines that refer to that npc's existing BG2 support.
 
-# BG1 only
+Example using Edwin:
+```
+// EET keeps BG2 references as is
+COPY ~msfm/content/bg2_familnpcs/rgfnedw.itm~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+  SAY UNIDENTIFIED_DESC @822
+  SAY DESC @822
+  
+COPY ~msfm/content/bg2_familnpcs/rgfnedw1.itm~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+  SAY UNIDENTIFIED_DESC @823
+  SAY DESC @823
 
-NPCs present in BG1 only will have to have their files copied over from the BG1 folder and into the new eet familiar folders, and those files will have to be edited to use the EET reference mapping as per the modder readme in the EET install directory. For text files, this is fairly straightforward, but for the itm and cre files you will have to edit them in near infinity and there are a fair number of changes needed.
+// EET keeps BG2 references as is
+COPY ~msfm/content/bg2_familnpcs/rgfnedw.cre~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+
+COPY ~msfm/content/bg2_familnpcs/rgfnedw1.cre~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+
+// EET BG2 dialog should work as is
+COMPILE ~msfm/dialog/bg2_famnpc~
+
+// BG2: rgfnedw.baf, ToB: rgfnedw1.baf
+COMPILE ~msfm/bcs/bg2_famnpcs/rgfnedw.baf~
+COMPILE ~msfm/bcs/bg2_famnpcs/rgfnedw1.baf~
+
+COPY_EXISTING ~edwin.bcs~ ~override~
+EXTEND_BOTTOM ~edwin.bcs~ ~msfm/bcs/bg2_famnpcs/rgfnedwx.baf~
+
+COPY_EXISTING ~edwi25.bcs~ ~override~
+EXTEND_BOTTOM ~edwi25.bcs~ ~msfm/bcs/bg2_famnpcs/rgfnedwy.baf~
+```
+
+# BG1
+
+NPCs present in BG1 will have to have their files copied over from the relevant BG1 folders and into the new eet familiar folders, and those files will have to be edited to use the EET reference mapping as per the modder readme in the EET install directory. For text files, this is fairly straightforward, but for the ```itm``` and ```cre``` files you will have to edit them in near infinity and there are a fair number of changes needed.
+
+Example using Edwin:
+```
+// Need a modified item for EET BG1 (Ensure item file reference the conventions used below)
+COPY ~msfm/content/eet_familnpcs/rgfnedw2.itm~ ~override~
+  SAY NAME1 @736
+  SAY NAME2 @736
+  SAY UNIDENTIFIED_DESC @838
+  SAY DESC @838
+```
 
 # SoD only
 
