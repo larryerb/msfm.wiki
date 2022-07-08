@@ -1,8 +1,8 @@
 # Prereqs:
-- Install source: Beamdog Client
-- Game Version: 2.6.6
+# Install source: Beamdog Client
+## Game Version: 2.6.6
 
-# How to test MSFM EET NPC Familiars:
+## How to test MSFM EET NPC Familiars:
 
 - Download latest Project Infinity
   - Likely will have to add or re-add an exception to antivirus, super annoying
